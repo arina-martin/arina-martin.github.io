@@ -608,10 +608,10 @@
   <nav>
     <a href="#" class="nav-name" onclick="showPage('home')">Arina Martin</a>
     <ul class="nav-links">
-      <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
-      <li><a href="#" onclick="showPage('publications')" id="nav-publications">Publications</a></li>
-      <li><a href="#" onclick="showPage('cv')" id="nav-cv">CV</a></li>
-      <li><a href="#" onclick="showPage('photography')" id="nav-photography">Photography</a></li>
+     <li><a href="#" onclick="showPage('home'); return false;" id="nav-home" class="active">Home</a></li>
+<li><a href="#" onclick="showPage('publications'); return false;" id="nav-publications">Publications</a></li>
+<li><a href="#" onclick="showPage('cv'); return false;" id="nav-cv">CV</a></li>
+<li><a href="#" onclick="showPage('photography'); return false;" id="nav-photography">Photography</a></li>
       <li>
         <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">◑</button>
       </li>
@@ -953,11 +953,6 @@
         html.dataset.theme = current === 'dark' ? 'light' : 'dark';
       }
     }
-
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', e => e.preventDefault());
-    });
-  </script>
 
 </body>
 </html>
