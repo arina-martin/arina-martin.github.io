@@ -586,6 +586,83 @@
 
     .photo-cell[data-hidden="true"] { display: none; }
 
+        /* ── NEWS ── */
+    .news-card { cursor: pointer; transition: background 0.15s; }
+    .news-card:hover { background: var(--bg2); }
+
+    .news-card-title { transition: color 0.15s; }
+    .news-card:hover .news-card-title { color: var(--moss); }
+
+    .news-preview-img {
+      width: 100%;
+      max-height: 280px;
+      overflow: hidden;
+      border-radius: 4px;
+      margin: 0.75rem 0;
+    }
+
+    .news-preview-img img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .news-excerpt {
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      line-height: 1.75;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── BLOG POST ── */
+    .post-back {
+      background: none;
+      border: none;
+      color: var(--moss);
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      transition: opacity 0.15s;
+    }
+    .post-back:hover { opacity: 0.7; }
+
+    .post-body p {
+      font-size: 1rem;
+      color: var(--ink-mid);
+      line-height: 1.85;
+      max-width: 65ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .post-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .post-figure {
+      margin: 0;
+    }
+
+    .post-figure img {
+      width: 100%;
+      border-radius: 4px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .post-figure figcaption {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-style: italic;
+      margin-top: 0.4rem;
+    }
+
     /* ── FOOTER ── */
     footer {
       border-top: 1px solid var(--rule);
@@ -609,6 +686,7 @@
     <a href="#" class="nav-name" onclick="showPage('home')">Arina Martin</a>
     <ul class="nav-links">
      <li><a href="#" onclick="showPage('home'); return false;" id="nav-home" class="active">Home</a></li>
+<li><a href="#" onclick="showPage('news'); return false;" id="nav-news">News</a></li>
 <li><a href="#" onclick="showPage('publications'); return false;" id="nav-publications">Publications</a></li>
 <li><a href="#" onclick="showPage('cv'); return false;" id="nav-cv">CV</a></li>
 <li><a href="#" onclick="showPage('photography'); return false;" id="nav-photography">Photography</a></li>
@@ -617,6 +695,13 @@
       </li>
     </ul>
   </nav>
+
+
+
+
+
+
+  
 
   <!-- ══ HOME ══ -->
   <div id="page-home" class="page active">
@@ -665,12 +750,116 @@
     </div>
   </div>
 
+
+
+
+
+
+  
+
+      <!-- ══ NEWS ══ -->
+  <div id="page-news" class="page">
+    <div class="inner-page">
+      <h1 class="page-heading">News</h1>
+      <p class="page-subhead">Updates from the field, the lab, and beyond.</p>
+
+      <!-- POST CARD 1 -->
+      <div class="pub-item news-card" onclick="showPost('post1')" style="cursor:pointer;">
+        <p class="pub-year">December 2026</p>
+        <p class="pub-title news-card-title">Your post title here</p>
+        <div class="news-preview-img">
+          <img src="your-preview-image.jpg" alt="Preview image">
+        </div>
+        <p class="news-excerpt">
+          The first sentence or two of your post goes here — just enough to hook the reader.
+          Click the title to read more...
+        </p>
+        <span class="pub-link">Read more →</span>
+      </div>
+
+      <!-- POST CARD 2 -->
+      <div class="pub-item news-card" onclick="showPost('post2')" style="cursor:pointer;">
+        <p class="pub-year">November 2026</p>
+        <p class="pub-title news-card-title">Another post title</p>
+        <div class="news-preview-img">
+          <img src="your-preview-image-2.jpg" alt="Preview image">
+        </div>
+        <p class="news-excerpt">
+          The first sentence or two of your second post goes here.
+          Click the title to read more...
+        </p>
+        <span class="pub-link">Read more →</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ POST 1 ══ -->
+  <div id="page-post1" class="page">
+    <div class="inner-page">
+      <button onclick="showPage('news')" class="post-back">← Back to News</button>
+      <p class="pub-year">December 2026</p>
+      <h1 class="page-heading">Your post title here</h1>
+      <p class="page-subhead">Your name · December 2026</p>
+
+      <div class="post-body">
+        <p>Your full post text goes here. Write as much as you like — multiple paragraphs, 
+        field notes, reflections on your research, conference highlights, whatever you want 
+        to share.</p>
+
+        <p>Add more paragraphs by wrapping them in &lt;p&gt; tags like this.</p>
+
+        <!-- Image gallery — add as many images as you like -->
+        <div class="post-gallery">
+          <figure class="post-figure">
+            <img src="your-image-1.jpg" alt="Description of image">
+            <figcaption>Caption for your first image</figcaption>
+          </figure>
+          <figure class="post-figure">
+            <img src="your-image-2.jpg" alt="Description of image">
+            <figcaption>Caption for your second image</figcaption>
+          </figure>
+        </div>
+
+        <p>You can keep writing after the images too.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ POST 2 ══ -->
+  <div id="page-post2" class="page">
+    <div class="inner-page">
+      <button onclick="showPage('news')" class="post-back">← Back to News</button>
+      <p class="pub-year">November 2026</p>
+      <h1 class="page-heading">Another post title</h1>
+      <p class="page-subhead">Your name · November 2026</p>
+
+      <div class="post-body">
+        <p>Full text of your second post goes here.</p>
+
+        <div class="post-gallery">
+          <figure class="post-figure">
+            <img src="your-image-3.jpg" alt="Description of image">
+            <figcaption>Caption here</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+  
+
   <!-- ══ PUBLICATIONS ══ -->
   <div id="page-publications" class="page">
     <div class="inner-page">
       <h1 class="page-heading">Publications</h1>
-      <p class="page-subhead">Peer-reviewed journal articles, book chapters, and reports.</p>
-
+      
      <!-- 2026 -->
       <div class="pub-year-group">
         <p class="pub-year">2026</p>
@@ -680,21 +869,21 @@
           <p class="pub-authors"><strong>Martin, A.</strong>, Blake, S., Deem, S.L., Meshach, J., Palmer, J.,
           Dell, A., Wise, A., Valenciano, A., and Uiterwaal, S.F.</p>
           <p class="pub-journal">Urban Naturalist, 13(87), 1-14</p>
-          <a href="https://eaglehill.us/URNAonline2/access-pages/087-Martin-accesspage.shtml" class="pub-link" target="_blank">DOI →</a>
+          <a href="https://eaglehill.us/URNAonline2/access-pages/087-Martin-accesspage.shtml" class="pub-link" target="_blank">READ →</a>
         </div>
 
         <div class="pub-item">
           <p class="pub-title">FracFeed: Global database of the fraction of feeding predators</p>
           <p class="pub-authors">Novak, M., et al. <em>(including <strong>Martin, A.</strong>)</em></p>
           <p class="pub-journal">Ecology, 107(1), e70296</p>
-          <a href="https://doi.org/10.1002/ecy.70296" class="pub-link" target="_blank">DOI →</a>
+          <a href="https://doi.org/10.1002/ecy.70296" class="pub-link" target="_blank">READ →</a>
         </div>
 
          <div class="pub-item">
           <p class="pub-title">Urban habitat restoration increases native bird diversity in the Midwestern United States</p>
           <p class="pub-authors">Uiterwaal, S.F., et al. <em>(including <strong>Martin, A.</strong>)</em></p>
           <p class="pub-journal">Ecological Applications, 36(2), e70207</p>
-          <a href=" https://doi.org/10.1002/eap.70207" class="pub-link" target="_blank">DOI →</a>
+          <a href="https://doi.org/10.1002/eap.70207" class="pub-link" target="_blank">READ →</a>
         </div>
 
       </div>
@@ -709,29 +898,32 @@
           <p class="pub-title">Intraguild predation by a biocontrol predator is reduced at lower temperatures</p>
           <p class="pub-authors"><strong>Martin, A.</strong>and Uiterwaal, S.F.</p>
           <p class="pub-journal">Food Webs, 43, 1-7</p>
-          <a href="#" class="pub-link">DOI →</a>
+          <a href="https://www.sciencedirect.com/science/article/pii/S2352249625000126" class="pub-link" target="_blank">READ →</a>
         </div>
       </div>
 
       <hr class="section-rule">
 
-      <!-- 2022 -->
+      <!-- 2024 -->
       <div class="pub-year-group">
-        <p class="pub-year">2022</p>
+        <p class="pub-year">2024</p>
 
         <div class="pub-item">
-          <p class="pub-title">Your PhD chapter / thesis paper — perhaps a methods or survey paper</p>
-          <p class="pub-authors">Your Name, Supervisor Name</p>
-          <p class="pub-journal">Methods in Ecology and Evolution, 13(4), 889–902</p>
-          <div class="pub-tags">
-            <span class="pub-tag">Field methods</span>
-          </div>
-          <a href="#" class="pub-link">DOI →</a>
+          <p class="pub-title">A deep dive into the waterbird community of an urban oasis: implications for park management</p>
+          <p class="pub-authors">Wise, A., Rosener, A., <strong>Martin, A.,</strong>et al.</p>
+          <p class="pub-journal">Urban Ecosystems, 27(6), 2087-2099</p>
+          <a href="https://doi.org/10.1007/s11252-024-01576-4" class="pub-link" target="_blank">READ →</a>
         </div>
       </div>
 
     </div>
   </div>
+
+
+
+
+
+  
 
   <!-- ══ CV ══ -->
   <div id="page-cv" class="page">
@@ -831,6 +1023,12 @@
 
     </div>
   </div>
+
+
+
+
+
+  
 
   <!-- ══ PHOTOGRAPHY ══ -->
   <div id="page-photography" class="page">
@@ -937,7 +1135,15 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return false;
     }
-
+    
+    function showPost(postId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      document.getElementById('page-' + postId).classList.add('active');
+      document.getElementById('nav-news').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
     function filterPhotos(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
